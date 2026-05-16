@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能家居控制中心</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 智能家居控制中心</h1>
+            <div class="header-actions">
+                <button onclick="showAddDeviceModal()">+ 添加设备</button>
+                <button onclick="showAddRuleModal()">📋 添加规则</button>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <div class="left-panel">
+                <section class="card">
+                    <h2>🎬 场景模式</h2>
+                    <div class="scene-buttons" id="sceneButtons"></div>
+                </section>
+
+                <section class="card">
+                    <h2>📊 传感器趋势</h2>
+                    <select id="sensorSelect" onchange="drawChart()"></select>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>⚡ 告警信息</h2>
+                    <div class="alerts-list" id="alertsList"></div>
+                </section>
+            </div>
+
+            <div class="center-panel">
+                <section class="card">
+                    <h2>📱 设备列表</h2>
+                    <div class="devices-grid" id="devicesGrid"></div>
+                </section>
+
+                <section class="card">
+                    <h2>🤖 自动化规则</h2>
+                    <div class="rules-list" id="rulesList"></div>
+                </section>
+            </div>
+
+            <div class="right-panel">
+                <section class="card">
+                    <h2>📜 控制历史</h2>
+                    <div class="history-list" id="historyList"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="deviceModal">
+        <div class="modal-content">
+            <h3>添加设备</h3>
+            <form onsubmit="addDevice(event)">
+                <div class="form-group">
+                    <label>设备编号</label>
+                    <input type="text" id="deviceId" required>
+                </div>
+                <div class="form-group">
+                    <label>设备名称</label>
+                    <input type="text" id="deviceName" required>
+                </div>
+                <div class="form-group">
+                    <label>设备类型</label>
+                    <select id="deviceType">
+                        <option value="light">💡 灯</option>
+                        <option value="ac">❄️ 空调</option>
+                        <option value="socket">🔌 插座</option>
+                        <option value="sensor">🌡️ 传感器</option>
+                        <option value="camera">📷 摄像头</option>
+                        <option value="curtain">🪟 窗帘</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal('deviceModal')">取消</button>
+                    <button type="submit">添加</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="ruleModal">
+        <div class="modal-content">
+            <h3>添加自动化规则</h3>
+            <form onsubmit="addRule(event)">
+                <div class="form-group">
+                    <label>触发设备</label>
+                    <select id="triggerDevice"></select>
+                </div>
+                <div class="form-group">
+                    <label>触发字段</label>
+                    <select id="triggerField">
+                        <option value="temperature">温度</option>
+                        <option value="humidity">湿度</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>条件</label>
+                    <select id="triggerOperator">
+                        <option value=">">大于</option>
+                        <option value="<">小于</option>
+                        <option value="==">等于</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>阈值</label>
+                    <input type="number" id="triggerValue" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label>执行设备</label>
+                    <select id="actionDevice"></select>
+                </div>
+                <div class="form-group">
+                    <label>执行命令(JSON)</label>
+                    <input type="text" id="actionCommand" value='{"on": true}' required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeModal('ruleModal')">取消</button>
+                    <button type="submit">添加</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="controlModal">
+        <div class="modal-content">
+            <h3>设备控制</h3>
+            <div id="controlPanel"></div>
+            <div class="modal-actions">
+                <button onclick="closeModal('controlModal')">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
